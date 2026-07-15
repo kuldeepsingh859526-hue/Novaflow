@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaFlow AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.js"></script>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="p-6">
+
+    <!-- Navbar -->
+    <nav class="glass p-4 rounded-2xl max-w-5xl mx-auto mb-10 text-center font-bold">NOVAFLOW AI</nav>
+
+    <!-- Magnetic Hero -->
+    <header id="magnetic-hero" class="max-w-5xl mx-auto flex flex-col md:flex-row gap-10 items-center min-h-[50vh]">
+        <div class="md:w-1/2">
+            <h1 class="text-5xl font-bold mb-4">Build Autonomous AI Systems</h1>
+            <p class="text-gray-400">Your growth, on autopilot.</p>
+        </div>
+        <div class="md:w-1/2 glass p-10 rounded-3xl text-center border border-white/20">
+            [Robot Image]
+        </div>
+    </header>
+
+    <!-- Bento Grid Services -->
+    <section class="max-w-5xl mx-auto grid grid-cols-2 gap-6 mt-10">
+        <div class="glass p-8 rounded-3xl">
+            <h2 class="text-2xl font-bold mb-2">AI Websites</h2>
+            <p class="text-gray-400">UI/UX & Framer Motion</p>
+        </div>
+        <div class="glass p-8 rounded-3xl">
+            <h2 class="text-2xl font-bold mb-2">AI Automation</h2>
+            <p class="text-gray-400">24/7 Operations</p>
+        </div>
+    </section>
+
+    <script>
+        const hero = document.getElementById('magnetic-hero');
+        hero.addEventListener('mousemove', (e) => {
+            const { offsetWidth: w, offsetHeight: h } = hero;
+            const x = ((e.offsetX / w) - 0.5) * 10;
+            const y = ((e.offsetY / h) - 0.5) * -10;
+            hero.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        hero.addEventListener('mouseleave', () => { hero.style.transform = 'rotateY(0) rotateX(0)'; });
+    </script>
+</body>
+</html>
